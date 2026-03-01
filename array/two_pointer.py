@@ -1,21 +1,20 @@
 class Solution:
-    def reverseWords(word):
+    def reverseWord(word):
         res = ''
         l, r = 0, 0
 
         while r < len(word):
-            if r != ' ':
+            if word[r] != ' ':
                 r += 1
             else:
-                res += word[l:r+1][::-1]
+                res += word[l:r][::-1] + ' '
                 r += 1
                 l = r
 
-        res += ' '
-        res += word[l:r + 2][::-1]
-        return res[1:]
+        res += word[l:r][::-1]
+        return res[::]
+
 
 result = Solution()
-
-n = Solution.reverseWords('rac tar')
+n = Solution.reverseWord('orrac ocnarb')
 print(n)
